@@ -119,13 +119,14 @@ Target: kaki aman, dada, punggung, glute, core.
 |---|---|---|---|---|
 | 1 | Warm Up Treadmill | Treadmill | 8 menit | speed 4, incline 3–5 |
 | 2 | Leg Press | Leg Press Machine | 3 x 10–12 | jangan terlalu dalam, jangan lock lutut |
-| 3 | Chest Press | Chest Press Machine | 3 x 10–12 | punggung nempel sandaran |
-| 4 | Lat Pulldown | Lat Pulldown Machine | 3 x 10–12 | tarik ke dada atas, bukan belakang kepala |
-| 5 | Hip Thrust | Hip Thrust Machine | 3 x 10–12 | fokus glute |
-| 6 | Seated Row | Seated Row Machine | 3 x 10–12 | punggung tegak |
-| 7 | Lateral Raise | Lateral Raise Machine | 2 x 12–15 | ringan, kontrol |
-| 8 | Pallof Press | Adjustable Cable Column | 2 x 10–12/sisi | core anti-rotasi |
-| 9 | Cooldown Treadmill | Treadmill | 10–15 menit | incline 4–8 sesuai lutut |
+| 3 | Smith Machine Standing Calf Raise | Smith Machine | 2 x 12–15 | betis, lutut soft, jangan mantul |
+| 4 | Chest Press | Chest Press Machine | 3 x 10–12 | punggung nempel sandaran |
+| 5 | Lat Pulldown | Lat Pulldown Machine | 3 x 10–12 | tarik ke dada atas, bukan belakang kepala |
+| 6 | Hip Thrust | Hip Thrust Machine | 3 x 10–12 | fokus glute |
+| 7 | Seated Row | Seated Row Machine | 3 x 10–12 | punggung tegak |
+| 8 | Lateral Raise | Lateral Raise Machine | 2 x 12–15 | ringan, kontrol |
+| 9 | Pallof Press | Adjustable Cable Column | 2 x 10–12/sisi | core anti-rotasi |
+| 10 | Cooldown Treadmill | Treadmill | 10–15 menit | incline 4–8 sesuai lutut |
 
 ---
 
@@ -142,8 +143,11 @@ Target: hamstring, glute, punggung, dada, lutut stabil.
 | 5 | Seated Row | Seated Row Machine | 3 x 10–12 | punggung tengah |
 | 6 | Leg Extension Ringan | Leg Extension Machine | 2 x 12–15 | super ringan, pain check |
 | 7 | Face Pull | Adjustable Cable Column | 2 x 12–15 | bahu belakang/postur |
-| 8 | Single Leg Balance | Dekat dinding/tiang | 2 x 30 detik/sisi | rehab/propriosepsi |
-| 9 | Cooldown Treadmill | Treadmill | 10–15 menit | turunkan incline kalau kaki berat |
+| 8 | Preacher Curl | Preacher Bench / Dumbbell | 2 x 12 | biceps direct, setelah punggung |
+| 9 | Seated Adductor Squeeze | Bench/kursi + handuk/botol | 2 x 12–15 | adductor, pengganti ankle strap |
+| 10 | Smith Machine Standing Calf Raise | Smith Machine | 2 x 12–15 | betis ringan-sedang |
+| 11 | Single Leg Balance | Dekat dinding/tiang | 2 x 30 detik/sisi | rehab/propriosepsi |
+| 12 | Cooldown Treadmill | Treadmill | 10–15 menit | turunkan incline kalau kaki berat |
 
 ---
 
@@ -161,8 +165,9 @@ Ini bonus. Kalau Minggu ada acara, skip aman. Program tetap valid dengan 2x gym 
 | 6 | Romanian Deadlift Ringan | Dumbbell/Barbell | 2 x 12 | hamstring |
 | 7 | Preacher Curl | Preacher Bench | 2 x 12 | biceps |
 | 8 | Triceps Pushdown | Cable | 2 x 12 | triceps |
-| 9 | Standing Side Leg Raise | Dinding/tiang | 2 x 12–15/sisi | glute medius |
-| 10 | Cooldown Treadmill | Treadmill | 10 menit | ringan |
+| 9 | Smith Machine Standing Calf Raise | Smith Machine | 2 x 12–15 | betis |
+| 10 | Standing Side Leg Raise | Dinding/tiang | 2 x 12–15/sisi | glute medius |
+| 11 | Cooldown Treadmill | Treadmill | 10 menit | ringan |
 
 ---
 
@@ -257,6 +262,20 @@ Aturan:
 - kalau lutut sensitif: jalan flat dulu
 - setelah boxing berat: cardio tambahan tidak wajib
 
+
+---
+
+## Update Program v1.1
+
+Perubahan terbaru:
+
+- tambah **Smith Machine Standing Calf Raise** untuk betis
+- tambah **Preacher Curl** ke Full Body B supaya biceps dapat direct work
+- tambah **Seated Adductor Squeeze** ke Full Body B sebagai pengganti cable hip adduction
+- update layout mobile supaya halaman Home/Program tidak melebar dan tidak perlu zoom out
+
+Prinsipnya: betis dan biceps cukup **2 set accessory** dulu. Jangan nambah volume kebanyakan karena program masih full body + boxing.
+
 ---
 
 ## Struktur Project
@@ -273,6 +292,7 @@ vikry-gym-guide/
     ├── App.tsx
     ├── main.tsx
     ├── styles.css
+    ├── vite-env.d.ts
     ├── types.ts
     ├── data/
     │   └── program.ts

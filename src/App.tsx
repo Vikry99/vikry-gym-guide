@@ -59,15 +59,15 @@ function buildInitialItems(workoutId: WorkoutId): ExerciseLog[] {
 function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-slate-950/85 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
+      <div className="mx-auto flex w-full max-w-5xl min-w-0 items-center justify-between gap-3 px-3 py-3 sm:px-4 sm:py-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 p-2 text-slate-950 shadow-lg shadow-amber-500/20">
+            <span className="shrink-0 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 p-2 text-slate-950 shadow-lg shadow-amber-500/20">
               <Dumbbell size={20} />
             </span>
-            <div>
-              <h1 className="text-lg font-black tracking-tight text-white">Vikry Gym Guide</h1>
-              <p className="text-xs text-slate-400">Full body 3–4 bulan · localStorage only</p>
+            <div className="min-w-0">
+              <h1 className="truncate text-base font-black tracking-tight text-white sm:text-lg">Vikry Gym Guide</h1>
+              <p className="truncate text-[11px] text-slate-400 sm:text-xs">Full body 3–4 bulan · localStorage only</p>
             </div>
           </div>
         </div>
@@ -81,7 +81,7 @@ function Header() {
 
 function BottomNav({ page, setPage }: { page: Page; setPage: (page: Page) => void }) {
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-white/10 bg-slate-950/95 px-2 pb-3 pt-2 backdrop-blur-xl md:hidden">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-white/10 bg-slate-950/95 px-2 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] pt-2 backdrop-blur-xl md:hidden">
       <div className="grid grid-cols-5 gap-1">
         {pageItems.map((item) => {
           const Icon = item.icon;
@@ -91,12 +91,12 @@ function BottomNav({ page, setPage }: { page: Page; setPage: (page: Page) => voi
               key={item.id}
               onClick={() => setPage(item.id)}
               className={cx(
-                'flex flex-col items-center gap-1 rounded-2xl px-2 py-2 text-[11px] font-bold transition',
+                'flex min-w-0 flex-col items-center gap-1 rounded-2xl px-1.5 py-2 text-[10px] font-bold transition sm:px-2 sm:text-[11px]',
                 active ? 'bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/20' : 'text-slate-400 hover:bg-white/5 hover:text-white'
               )}
             >
-              <Icon size={18} />
-              {item.label}
+              <Icon size={18} className="shrink-0" />
+              <span className="max-w-full truncate">{item.label}</span>
             </button>
           );
         })}
@@ -131,11 +131,11 @@ function DesktopNav({ page, setPage }: { page: Page; setPage: (page: Page) => vo
 
 function SectionTitle({ icon, title, subtitle }: { icon: React.ReactNode; title: string; subtitle?: string }) {
   return (
-    <div className="mb-4 flex items-start gap-3">
-      <div className="rounded-2xl bg-white/10 p-2 text-amber-300">{icon}</div>
-      <div>
-        <h2 className="text-xl font-black tracking-tight text-white">{title}</h2>
-        {subtitle ? <p className="mt-1 text-sm leading-relaxed text-slate-400">{subtitle}</p> : null}
+    <div className="mb-4 flex min-w-0 items-start gap-3">
+      <div className="shrink-0 rounded-2xl bg-white/10 p-2 text-amber-300">{icon}</div>
+      <div className="min-w-0">
+        <h2 className="text-lg font-black tracking-tight text-white sm:text-xl">{title}</h2>
+        {subtitle ? <p className="mt-1 max-w-full text-sm leading-relaxed text-slate-400">{subtitle}</p> : null}
       </div>
     </div>
   );
@@ -154,7 +154,7 @@ function WorkoutHero({ workoutId }: { workoutId: WorkoutId }) {
   const workout = getWorkout(workoutId);
   if (!workout) {
     return (
-      <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-5">
+      <div className="min-w-0 rounded-3xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
         <div className="flex items-center gap-3 text-slate-300">
           <Watch />
           <div>
@@ -167,15 +167,15 @@ function WorkoutHero({ workoutId }: { workoutId: WorkoutId }) {
   }
 
   return (
-    <div className={cx('rounded-3xl bg-gradient-to-br p-[1px]', workout.color)}>
-      <div className="rounded-3xl bg-slate-950/92 p-5">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <p className="mb-2 text-xs font-black uppercase tracking-[0.2em] text-amber-300">Workout {workout.id}</p>
-            <h2 className="text-2xl font-black text-white">{workout.title}</h2>
-            <p className="mt-1 text-sm text-slate-300">{workout.subtitle}</p>
+    <div className={cx('min-w-0 overflow-hidden rounded-3xl bg-gradient-to-br p-[1px]', workout.color)}>
+      <div className="min-w-0 rounded-3xl bg-slate-950/92 p-4 sm:p-5">
+        <div className="flex min-w-0 items-start justify-between gap-3 sm:gap-4">
+          <div className="min-w-0">
+            <p className="mb-2 text-[11px] font-black uppercase tracking-[0.18em] text-amber-300 sm:text-xs sm:tracking-[0.2em]">Workout {workout.id}</p>
+            <h2 className="break-words text-xl font-black leading-tight text-white sm:text-2xl">{workout.title}</h2>
+            <p className="mt-1 break-words text-sm leading-relaxed text-slate-300">{workout.subtitle}</p>
           </div>
-          <div className="rounded-2xl bg-white/10 p-3 text-white">
+          <div className="hidden shrink-0 rounded-2xl bg-white/10 p-3 text-white sm:block">
             <Flame />
           </div>
         </div>
@@ -201,8 +201,8 @@ function WorkoutHero({ workoutId }: { workoutId: WorkoutId }) {
 function ExerciseCard({ exercise, index }: { exercise: Exercise & { workoutNote?: string }; index: number }) {
   const [open, setOpen] = useState(false);
   return (
-    <article className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.035]">
-      <button className="flex w-full items-center gap-3 p-4 text-left" onClick={() => setOpen(!open)}>
+    <article className="min-w-0 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.035]">
+      <button className="flex w-full min-w-0 items-center gap-3 p-3 text-left sm:p-4" onClick={() => setOpen(!open)}>
         <div className={cx(
           'flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-sm font-black text-slate-950',
           exercise.priority === 'rehab' ? 'bg-cyan-300' : exercise.priority === 'main' ? 'bg-amber-300' : 'bg-slate-300'
@@ -211,19 +211,19 @@ function ExerciseCard({ exercise, index }: { exercise: Exercise & { workoutNote?
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="font-black text-white">{exercise.name}</h3>
+            <h3 className="break-words text-sm font-black text-white sm:text-base">{exercise.name}</h3>
             {exercise.priority === 'rehab' ? <span className="rounded-full bg-cyan-400/10 px-2 py-0.5 text-[10px] font-black text-cyan-200">REHAB</span> : null}
             {exercise.kneeNote ? <span className="rounded-full bg-rose-400/10 px-2 py-0.5 text-[10px] font-black text-rose-200">KNEE CHECK</span> : null}
           </div>
-          <p className="mt-1 truncate text-xs text-slate-400">{exercise.target} · {exercise.equipment}</p>
+          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-400">{exercise.target} · {exercise.equipment}</p>
         </div>
-        <div className="text-right">
-          <p className="whitespace-nowrap text-sm font-black text-amber-300">{exercise.sets}× {exercise.reps}</p>
+        <div className="shrink-0 text-right">
+          <p className="whitespace-nowrap text-xs font-black text-amber-300 sm:text-sm">{exercise.sets}× {exercise.reps}</p>
           <ChevronDown className={cx('ml-auto mt-1 text-slate-500 transition', open && 'rotate-180')} size={18} />
         </div>
       </button>
       {open ? (
-        <div className="space-y-4 border-t border-white/10 p-4 pt-5">
+        <div className="space-y-4 border-t border-white/10 p-3 pt-4 sm:p-4 sm:pt-5">
           <div className="grid gap-3 sm:grid-cols-3">
             <InfoBox label="Tempo" value={exercise.tempo} />
             <InfoBox label="Rest" value={exercise.rest} />
@@ -262,9 +262,9 @@ function ExerciseCard({ exercise, index }: { exercise: Exercise & { workoutNote?
 
 function InfoBox({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/5 p-3">
+    <div className="min-w-0 rounded-2xl border border-white/10 bg-white/5 p-3">
       <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-500">{label}</p>
-      <p className="mt-1 text-sm font-bold text-slate-200">{value}</p>
+      <p className="mt-1 break-words text-sm font-bold text-slate-200">{value}</p>
     </div>
   );
 }
@@ -275,22 +275,22 @@ function TodayPage({ setPage, setTrackerWorkout }: { setPage: (page: Page) => vo
   const todayExercises = workout ? getWorkoutExercises(workout.id) : [];
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-5 sm:space-y-6">
       <SectionTitle icon={<CalendarDays />} title="Jadwal Hari Ini" subtitle="Buka app, langsung tahu harus ngapain. No more bengong depan mesin kayak NPC." />
-      <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-5">
+      <div className="min-w-0 rounded-3xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
         <p className="text-sm font-bold text-slate-400">{today.label}</p>
-        <h2 className="mt-1 text-3xl font-black text-white">{workout ? workout.title : 'Rest Day'}</h2>
-        <p className="mt-2 leading-relaxed text-slate-300">{today.description}</p>
+        <h2 className="mt-1 break-words text-2xl font-black leading-tight text-white sm:text-3xl">{workout ? workout.title : 'Rest Day'}</h2>
+        <p className="mt-2 break-words text-sm leading-relaxed text-slate-300 sm:text-base">{today.description}</p>
         <div className="mt-5 flex flex-col gap-3 sm:flex-row">
           {workout ? (
             <button
               onClick={() => { setTrackerWorkout(workout.id); setPage('tracker'); }}
-              className="rounded-2xl bg-amber-400 px-5 py-3 font-black text-slate-950 shadow-lg shadow-amber-500/20 transition hover:bg-amber-300"
+              className="w-full rounded-2xl bg-amber-400 px-5 py-3 text-center font-black text-slate-950 shadow-lg shadow-amber-500/20 transition hover:bg-amber-300 sm:w-auto"
             >
               Mulai / Catat Workout
             </button>
           ) : null}
-          <button onClick={() => setPage('program')} className="rounded-2xl border border-white/10 bg-white/5 px-5 py-3 font-bold text-white transition hover:bg-white/10">
+          <button onClick={() => setPage('program')} className="w-full rounded-2xl border border-white/10 bg-white/5 px-5 py-3 text-center font-bold text-white transition hover:bg-white/10 sm:w-auto">
             Lihat Program
           </button>
         </div>
@@ -298,7 +298,7 @@ function TodayPage({ setPage, setTrackerWorkout }: { setPage: (page: Page) => vo
 
       <div className="grid gap-4 lg:grid-cols-2">
         <WorkoutHero workoutId={today.workoutId} />
-        <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-5">
+        <div className="min-w-0 rounded-3xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
           <div className="mb-4 flex items-center gap-2 text-cyan-200">
             <ShieldAlert size={20} />
             <h3 className="font-black text-white">Rules hari ini</h3>
@@ -329,10 +329,10 @@ function ProgramPage() {
   const items = workout ? getWorkoutExercises(activeWorkout) : [];
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-5 sm:space-y-6">
       <SectionTitle icon={<Dumbbell />} title="Program 3–4 Bulan" subtitle="Disesuaikan dengan alat gym lu: no ankle strap, no matras area, leg curl belum confirmed." />
 
-      <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-2">
+      <div className="no-scrollbar flex max-w-full gap-2 overflow-x-auto pb-2">
         {workoutTabs.map((id) => {
           const active = id === activeWorkout;
           const label = id === 'REHAB' ? 'Mini Rehab' : `Full Body ${id}`;
@@ -340,7 +340,7 @@ function ProgramPage() {
             <button
               key={id}
               onClick={() => setActiveWorkout(id)}
-              className={cx('shrink-0 rounded-2xl px-4 py-3 text-sm font-black transition', active ? 'bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/20' : 'border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10')}
+              className={cx('shrink-0 rounded-2xl px-3 py-2.5 text-xs font-black transition sm:px-4 sm:py-3 sm:text-sm', active ? 'bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/20' : 'border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10')}
             >
               {label}
             </button>
@@ -365,7 +365,7 @@ function ProgramPage() {
         {items.map((exercise, index) => <ExerciseCard key={exercise.id} exercise={exercise} index={index} />)}
       </div>
 
-      <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-5">
+      <div className="min-w-0 rounded-3xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
         <SectionTitle icon={<CalendarDays />} title="Jadwal Mingguan" subtitle="Minggu C itu optional. Kalau skip, 2x gym + boxing tetap valid." />
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {schedule.map((day) => (
@@ -432,10 +432,10 @@ function TrackerPage({ workoutId, setWorkoutId, logs, setLogs }: { workoutId: Wo
   const workout = getWorkout(workoutId);
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-5 sm:space-y-6">
       <SectionTitle icon={<ClipboardList />} title="Workout Tracker" subtitle="Catat beban, reps, RPE, dan pain. Ini yang bikin progress nggak halu." />
 
-      <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-5">
+      <div className="min-w-0 rounded-3xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <label className="block">
             <span className="label">Tanggal</span>
@@ -515,7 +515,7 @@ function TrackerPage({ workoutId, setWorkoutId, logs, setLogs }: { workoutId: Wo
         })}
       </div>
 
-      <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-5">
+      <div className="min-w-0 rounded-3xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
         <label>
           <span className="label">Catatan sesi</span>
           <textarea className="input min-h-28" value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Contoh: leg press aman, hack squat agak kerasa di lutut kanan, treadmill incline 6 aja." />
@@ -559,7 +559,7 @@ function LogsPage({ logs, setLogs }: { logs: SessionLog[]; setLogs: (logs: Sessi
   }
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-5 sm:space-y-6">
       <SectionTitle icon={<Activity />} title="Progress & History" subtitle="Cari pola: beban naik, reps naik, atau lutut mulai rewel di gerakan tertentu." />
 
       <div className="grid gap-3 sm:grid-cols-3">
@@ -568,7 +568,7 @@ function LogsPage({ logs, setLogs }: { logs: SessionLog[]; setLogs: (logs: Sessi
         <InfoBox label="Last workout" value={logs[0] ? `${logs[0].date} · ${logs[0].workoutId}` : '-'} />
       </div>
 
-      <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-5">
+      <div className="min-w-0 rounded-3xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
         <h3 className="mb-4 font-black text-white">Ringkasan Exercise</h3>
         {summary.length ? (
           <div className="grid gap-3 sm:grid-cols-2">
@@ -643,14 +643,14 @@ function SettingsPage({ settings, setSettings, logs, setLogs }: { settings: User
   }
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-5 sm:space-y-6">
       <SectionTitle icon={<Settings />} title="Setting & Backup" subtitle="Semua data disimpan di localStorage browser. Tidak ada server, login, atau database." />
 
       <RuleCard tone="amber">
         Jangan taruh nama lengkap, ID rekam medis, atau detail medis sensitif di repo publik. App ini sengaja pakai nama pendek dan data program aja.
       </RuleCard>
 
-      <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-5">
+      <div className="min-w-0 rounded-3xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
         <div className="grid gap-3 sm:grid-cols-2">
           <label>
             <span className="label">Tanggal mulai program</span>
@@ -672,7 +672,7 @@ function SettingsPage({ settings, setSettings, logs, setLogs }: { settings: User
         <button onClick={save} className="mt-4 flex items-center gap-2 rounded-2xl bg-amber-400 px-5 py-3 font-black text-slate-950 hover:bg-amber-300"><Save size={18} /> Simpan Setting</button>
       </div>
 
-      <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-5">
+      <div className="min-w-0 rounded-3xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
         <h3 className="font-black text-white">Backup / Restore JSON</h3>
         <p className="mt-1 text-sm text-slate-400">Buat jaga-jaga kalau ganti browser/device. Ini manual, tapi gratis dan cukup aman buat personal use.</p>
         <div className="mt-4 flex flex-wrap gap-3">
@@ -699,9 +699,9 @@ export default function App() {
     <div className="min-h-screen bg-slate-950 text-white">
       <div className="fixed inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,rgba(245,158,11,0.18),transparent_30%),radial-gradient(circle_at_top_right,rgba(34,211,238,0.12),transparent_32%),linear-gradient(180deg,#020617,#0f172a)]" />
       <Header />
-      <main className="mx-auto grid max-w-5xl gap-6 px-4 pb-28 pt-6 md:grid-cols-[220px_1fr] md:pb-12">
+      <main className="mx-auto grid w-full max-w-5xl min-w-0 gap-5 overflow-x-hidden px-3 pb-28 pt-5 sm:px-4 sm:pt-6 md:grid-cols-[220px_minmax(0,1fr)] md:gap-6 md:pb-12">
         <DesktopNav page={page} setPage={setPage} />
-        <section>
+        <section className="min-w-0 overflow-x-hidden">
           {page === 'today' ? <TodayPage setPage={setPage} setTrackerWorkout={setTrackerWorkout} /> : null}
           {page === 'program' ? <ProgramPage /> : null}
           {page === 'tracker' ? <TrackerPage workoutId={trackerWorkout} setWorkoutId={setTrackerWorkout} logs={logs} setLogs={setLogs} /> : null}

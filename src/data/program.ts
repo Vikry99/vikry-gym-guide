@@ -285,6 +285,28 @@ export const exercises: Exercise[] = [
     cues: ['Jangan ayun', 'Turun pelan', 'Siku diam']
   },
   {
+    id: 'smith-calf-raise',
+    name: 'Smith Machine Standing Calf Raise',
+    equipment: 'Smith Machine + plate/step opsional',
+    target: 'Betis · Gastrocnemius · Soleus',
+    sets: 2,
+    reps: '12–15',
+    tempo: 'Naik 1 detik, tahan 1 detik, turun 2–3 detik',
+    rest: '60 detik',
+    intensity: 'RPE 6–7',
+    category: 'lower',
+    priority: 'support',
+    kneeNote: 'Lutut soft, jangan dikunci keras. Kalau Achilles/tumit nyeri, turunkan beban atau pakai bodyweight.',
+    instructions: [
+      'Taruh bar Smith di upper traps, bukan di leher.',
+      'Berdiri tegak, kaki selebar pinggul. Boleh pakai plate/step stabil kalau sudah pede.',
+      'Naik setinggi mungkin lewat jempol kaki dan tahan 1 detik di atas.',
+      'Turun pelan sampai betis terasa stretch nyaman. Jangan mantul.'
+    ],
+    cues: ['Lutut soft', 'Naik tinggi', 'Turun pelan', 'Jangan mantul'],
+    alternatives: ['Bodyweight Standing Calf Raise', 'Leg Press Calf Raise ringan']
+  },
+  {
     id: 'triceps-pushdown',
     name: 'Triceps Pushdown',
     equipment: 'Adjustable Cable Column',
@@ -422,6 +444,7 @@ export const workouts: Workout[] = [
     exercises: [
       { exerciseId: 'warmup-treadmill' },
       { exerciseId: 'leg-press' },
+      { exerciseId: 'smith-calf-raise' },
       { exerciseId: 'chest-press' },
       { exerciseId: 'lat-pulldown' },
       { exerciseId: 'hip-thrust' },
@@ -447,6 +470,9 @@ export const workouts: Workout[] = [
       { exerciseId: 'seated-row' },
       { exerciseId: 'leg-extension' },
       { exerciseId: 'face-pull' },
+      { exerciseId: 'preacher-curl' },
+      { exerciseId: 'seated-adductor-squeeze' },
+      { exerciseId: 'smith-calf-raise' },
       { exerciseId: 'standing-single-leg-balance' },
       { exerciseId: 'cooldown-treadmill' }
     ]
@@ -468,6 +494,7 @@ export const workouts: Workout[] = [
       { exerciseId: 'romanian-deadlift', sets: 2, reps: '12 ringan' },
       { exerciseId: 'preacher-curl' },
       { exerciseId: 'triceps-pushdown' },
+      { exerciseId: 'smith-calf-raise' },
       { exerciseId: 'standing-side-leg-raise' },
       { exerciseId: 'cooldown-treadmill' }
     ]
@@ -539,5 +566,6 @@ export const rules = [
   'Kalau hari Minggu tidak sempat, skip Full Body C. Program tetap valid dengan 2x gym + boxing.',
   'Treadmill setelah leg day: turunkan incline ke 3–6. Jangan keras kepala demi angka di layar.',
   'No ankle strap berarti cable hip adduction/abduction dicoret. Pakai seated adductor squeeze + standing side leg raise.',
-  'No matras berarti dead bug/side plank dipindah ke rumah pakai handuk/mat murah.'
+  'No matras berarti dead bug/side plank dipindah ke rumah pakai handuk/mat murah.',
+  'Betis dan biceps cukup 2 set sebagai accessory. Jangan nambah semua hal sampai workout jadi sinetron 90 menit.'
 ];
