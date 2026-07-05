@@ -459,3 +459,14 @@ Karena app ini personal:
 ## Disclaimer
 
 Program ini disusun sebagai guide latihan personal dan bukan pengganti konsultasi medis. Kalau ada nyeri tajam, bengkak, gejala memburuk, atau instruksi dari fisioterapis/dokter yang berbeda, ikuti tenaga medis.
+
+## Update Program v1.3
+
+Update mobile navigation:
+
+- bottom navigation di mobile sekarang bisa digeser horizontal
+- label menu tidak kepotong/dempet lagi
+- padding bawah konten ditambah supaya card tidak ketutup nav
+- menu workout A/B/C tetap horizontal scroll seperti sebelumnya
+
+Catatan UX: bottom nav dibuat scrollable karena app personal punya 6 menu utama. Kalau nanti app makin besar, opsi yang lebih clean adalah 5 menu utama + menu "Lainnya" untuk Setting.

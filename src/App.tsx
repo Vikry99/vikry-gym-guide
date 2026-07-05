@@ -86,8 +86,8 @@ function Header() {
 
 function BottomNav({ page, setPage }: { page: Page; setPage: (page: Page) => void }) {
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-white/10 bg-slate-950/95 px-2 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] pt-2 backdrop-blur-xl md:hidden">
-      <div className="grid grid-cols-6 gap-1">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-white/10 bg-slate-950/95 px-2 pb-[calc(env(safe-area-inset-bottom)+0.55rem)] pt-2 backdrop-blur-xl md:hidden">
+      <div className="no-scrollbar flex snap-x gap-2 overflow-x-auto overscroll-x-contain px-1 pb-1">
         {pageItems.map((item) => {
           const Icon = item.icon;
           const active = item.id === page;
@@ -95,13 +95,14 @@ function BottomNav({ page, setPage }: { page: Page; setPage: (page: Page) => voi
             <button
               key={item.id}
               onClick={() => setPage(item.id)}
+              aria-label={item.label}
               className={cx(
-                'flex min-w-0 flex-col items-center gap-1 rounded-2xl px-1 py-2 text-[9px] font-bold transition sm:px-2 sm:text-[11px]',
-                active ? 'bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/20' : 'text-slate-400 hover:bg-white/5 hover:text-white'
+                'flex min-w-[82px] flex-none snap-center flex-col items-center justify-center gap-1 rounded-2xl px-3 py-2.5 text-[10px] font-bold transition active:scale-[0.98]',
+                active ? 'min-w-[96px] bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/20' : 'border border-white/10 bg-white/[0.04] text-slate-400 hover:bg-white/8 hover:text-white'
               )}
             >
-              <Icon size={18} className="shrink-0" />
-              <span className="max-w-full truncate">{item.label}</span>
+              <Icon size={19} className="shrink-0" />
+              <span className="whitespace-nowrap leading-none">{item.label}</span>
             </button>
           );
         })}
@@ -834,7 +835,7 @@ export default function App() {
     <div className="min-h-screen bg-slate-950 text-white">
       <div className="fixed inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,rgba(245,158,11,0.18),transparent_30%),radial-gradient(circle_at_top_right,rgba(34,211,238,0.12),transparent_32%),linear-gradient(180deg,#020617,#0f172a)]" />
       <Header />
-      <main className="mx-auto grid w-full max-w-5xl min-w-0 gap-5 overflow-x-hidden px-3 pb-28 pt-5 sm:px-4 sm:pt-6 md:grid-cols-[220px_minmax(0,1fr)] md:gap-6 md:pb-12">
+      <main className="mx-auto grid w-full max-w-5xl min-w-0 gap-5 overflow-x-hidden px-3 pb-36 pt-5 sm:px-4 sm:pt-6 md:grid-cols-[220px_minmax(0,1fr)] md:gap-6 md:pb-12">
         <DesktopNav page={page} setPage={setPage} />
         <section className="min-w-0 overflow-x-hidden">
           {page === 'today' ? <TodayPage setPage={setPage} setTrackerWorkout={setTrackerWorkout} /> : null}
