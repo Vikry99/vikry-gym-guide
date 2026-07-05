@@ -470,3 +470,9 @@ Update mobile navigation:
 - menu workout A/B/C tetap horizontal scroll seperti sebelumnya
 
 Catatan UX: bottom nav dibuat scrollable karena app personal punya 6 menu utama. Kalau nanti app makin besar, opsi yang lebih clean adalah 5 menu utama + menu "Lainnya" untuk Setting.
+
+## Update v1.4
+
+- Fix alignment picker tanggal/jam di halaman Setting.
+- Fix kolom search Silabus supaya icon tidak tabrakan dengan placeholder.
+- Tambah search di halaman Program untuk cari gerakan/alamat otot/alat, contoh: `calf`, `bicep`, `row`, `lutut`, `treadmill`.

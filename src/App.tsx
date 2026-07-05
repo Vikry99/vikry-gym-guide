@@ -275,6 +275,42 @@ function InfoBox({ label, value }: { label: string; value: string }) {
   );
 }
 
+
+function SearchField({ value, onChange, placeholder }: { value: string; onChange: (value: string) => void; placeholder: string }) {
+  return (
+    <div className="relative min-w-0">
+      <Search className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 text-slate-500" size={18} />
+      <input
+        className="input search-input"
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        placeholder={placeholder}
+      />
+      {value ? (
+        <button
+          onClick={() => onChange('')}
+          className="absolute right-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/10 p-1.5 text-slate-300 hover:bg-white/15"
+          aria-label="Clear search"
+        >
+          <X size={16} />
+        </button>
+      ) : null}
+    </div>
+  );
+}
+
+function PickerField({ label, type, value, onChange }: { label: string; type: 'date' | 'time'; value: string; onChange: (value: string) => void }) {
+  return (
+    <label className="block">
+      <span className="label">{label}</span>
+      <div className="picker-wrap">
+        <input className="input picker-input" type={type} value={value} onChange={(event) => onChange(event.target.value)} />
+        <ChevronDown className="picker-icon" size={20} />
+      </div>
+    </label>
+  );
+}
+
 function TodayPage({ setPage, setTrackerWorkout }: { setPage: (page: Page) => void; setTrackerWorkout: (id: WorkoutId) => void }) {
   const today = getTodaySchedule();
   const workout = getWorkout(today.workoutId);
@@ -331,8 +367,30 @@ function TodayPage({ setPage, setTrackerWorkout }: { setPage: (page: Page) => vo
 
 function ProgramPage() {
   const [activeWorkout, setActiveWorkout] = useState<WorkoutId>('A');
+  const [query, setQuery] = useState('');
   const workout = getWorkout(activeWorkout);
   const items = workout ? getWorkoutExercises(activeWorkout) : [];
+
+  const filteredItems = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return items;
+
+    return items.filter((exercise) => {
+      const haystack = [
+        exercise.name,
+        exercise.target,
+        exercise.equipment,
+        exercise.tempo,
+        exercise.rest,
+        exercise.intensity,
+        exercise.kneeNote ?? '',
+        ...(exercise.instructions ?? []),
+        ...(exercise.cues ?? []),
+        ...(exercise.alternatives ?? [])
+      ].join(' ').toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [items, query]);
 
   return (
     <div className="min-w-0 space-y-5 sm:space-y-6">
@@ -345,7 +403,10 @@ function ProgramPage() {
           return (
             <button
               key={id}
-              onClick={() => setActiveWorkout(id)}
+              onClick={() => {
+                setActiveWorkout(id);
+                setQuery('');
+              }}
               className={cx('shrink-0 rounded-2xl px-3 py-2.5 text-xs font-black transition sm:px-4 sm:py-3 sm:text-sm', active ? 'bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/20' : 'border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10')}
             >
               {label}
@@ -356,39 +417,51 @@ function ProgramPage() {
 
       <WorkoutHero workoutId={activeWorkout} />
 
-      <div className="grid gap-3 sm:grid-cols-3">
-        {phases.map((phase) => (
-          <div key={phase.name} className="rounded-3xl border border-white/10 bg-white/[0.03] p-4">
-            <p className="text-xs font-black uppercase tracking-[0.18em] text-amber-300">{phase.weeks}</p>
-            <h3 className="mt-2 font-black text-white">{phase.name}</h3>
-            <p className="mt-2 text-sm text-slate-300">{phase.focus}</p>
-            <p className="mt-3 text-xs leading-relaxed text-slate-400">{phase.rule}</p>
-          </div>
-        ))}
-      </div>
+      <SearchField value={query} onChange={setQuery} placeholder="Cari gerakan: calf, bicep, row, lutut, treadmill..." />
+      {query ? (
+        <p className="text-sm font-semibold text-slate-400">
+          {filteredItems.length ? `${filteredItems.length} latihan ditemukan di ${workout?.title ?? 'program'} untuk “${query}”.` : `Nggak ada latihan yang cocok untuk “${query}” di tab ini.`}
+        </p>
+      ) : null}
 
-      <div className="space-y-3">
-        {items.map((exercise, index) => <ExerciseCard key={exercise.id} exercise={exercise} index={index} />)}
-      </div>
-
-      <div className="min-w-0 rounded-3xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
-        <SectionTitle icon={<CalendarDays />} title="Jadwal Mingguan" subtitle="Minggu C itu optional. Kalau skip, 2x gym + boxing tetap valid." />
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {schedule.map((day) => (
-            <div key={day.day} className="rounded-2xl border border-white/10 bg-white/5 p-4">
-              <div className="flex items-center justify-between gap-3">
-                <p className="font-black text-white">{day.label}</p>
-                <span className={cx('rounded-full px-3 py-1 text-xs font-black', day.workoutId === 'REST' ? 'bg-slate-500/20 text-slate-300' : 'bg-amber-400/10 text-amber-200')}>{day.workoutId}</span>
-              </div>
-              <p className="mt-2 text-sm leading-relaxed text-slate-400">{day.description}</p>
+      {!query ? (
+        <div className="grid gap-3 sm:grid-cols-3">
+          {phases.map((phase) => (
+            <div key={phase.name} className="rounded-3xl border border-white/10 bg-white/[0.03] p-4">
+              <p className="text-xs font-black uppercase tracking-[0.18em] text-amber-300">{phase.weeks}</p>
+              <h3 className="mt-2 font-black text-white">{phase.name}</h3>
+              <p className="mt-2 text-sm text-slate-300">{phase.focus}</p>
+              <p className="mt-3 text-xs leading-relaxed text-slate-400">{phase.rule}</p>
             </div>
           ))}
         </div>
+      ) : null}
+
+      <div className="space-y-3">
+        {filteredItems.length ? filteredItems.map((exercise, index) => <ExerciseCard key={exercise.id} exercise={exercise} index={index} />) : (
+          <RuleCard tone="cyan">Coba keyword lain, bro. Misal: “calf”, “bicep”, “row”, “core”, “lutut”, atau nama alatnya.</RuleCard>
+        )}
       </div>
+
+      {!query ? (
+        <div className="min-w-0 rounded-3xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
+          <SectionTitle icon={<CalendarDays />} title="Jadwal Mingguan" subtitle="Minggu C itu optional. Kalau skip, 2x gym + boxing tetap valid." />
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {schedule.map((day) => (
+              <div key={day.day} className="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="font-black text-white">{day.label}</p>
+                  <span className={cx('rounded-full px-3 py-1 text-xs font-black', day.workoutId === 'REST' ? 'bg-slate-500/20 text-slate-300' : 'bg-amber-400/10 text-amber-200')}>{day.workoutId}</span>
+                </div>
+                <p className="mt-2 text-sm leading-relaxed text-slate-400">{day.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
-
 
 function SyllabusPage() {
   const [query, setQuery] = useState('');
@@ -424,28 +497,15 @@ function SyllabusPage() {
         </p>
       </div>
 
-      <div className="relative">
-        <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
-        <input
-          className="input pl-11 pr-11"
-          value={query}
-          onChange={(event) => {
-            setQuery(event.target.value);
-            setOpenSection(null);
-            setOpenTopic(null);
-          }}
-          placeholder="Cari: set, beban, lat pulldown, etika, RPE..."
-        />
-        {query ? (
-          <button
-            onClick={() => setQuery('')}
-            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/10 p-1.5 text-slate-300 hover:bg-white/15"
-            aria-label="Clear search"
-          >
-            <X size={16} />
-          </button>
-        ) : null}
-      </div>
+      <SearchField
+        value={query}
+        onChange={(nextQuery) => {
+          setQuery(nextQuery);
+          setOpenSection(null);
+          setOpenTopic(null);
+        }}
+        placeholder="Cari: set, beban, lat pulldown, etika, RPE..."
+      />
 
       {hasQuery ? (
         <p className="text-sm font-semibold text-slate-400">
@@ -788,18 +848,12 @@ function SettingsPage({ settings, setSettings, logs, setLogs }: { settings: User
 
       <div className="min-w-0 rounded-3xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
         <div className="grid gap-3 sm:grid-cols-2">
-          <label>
-            <span className="label">Tanggal mulai program</span>
-            <input className="input" type="date" value={draft.startDate} onChange={(e) => setDraft({ ...draft, startDate: e.target.value })} />
-          </label>
+          <PickerField label="Tanggal mulai program" type="date" value={draft.startDate} onChange={(value) => setDraft({ ...draft, startDate: value })} />
           <label>
             <span className="label">Berat badan terakhir</span>
             <input className="input" value={draft.bodyWeightKg} onChange={(e) => setDraft({ ...draft, bodyWeightKg: e.target.value })} placeholder="74" />
           </label>
-          <label>
-            <span className="label">Jam biasa sampai gym</span>
-            <input className="input" type="time" value={draft.gymStartHour} onChange={(e) => setDraft({ ...draft, gymStartHour: e.target.value })} />
-          </label>
+          <PickerField label="Jam biasa sampai gym" type="time" value={draft.gymStartHour} onChange={(value) => setDraft({ ...draft, gymStartHour: value })} />
           <label>
             <span className="label">Default treadmill</span>
             <input className="input" value={draft.treadmillDefault} onChange={(e) => setDraft({ ...draft, treadmillDefault: e.target.value })} />
