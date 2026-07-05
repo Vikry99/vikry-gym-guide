@@ -63,7 +63,20 @@ Berisi detail:
 - phase 3–4 bulan
 - aturan nyeri lutut dan progressive overload
 
-### 3. Tracker
+### 3. Silabus Pemula
+
+Berisi materi beginner-friendly yang sebelumnya ada di app lama:
+
+- cara baca set/reps dan RPE
+- cara pilih beban
+- jenis alat gym
+- cara atur mesin
+- teknik dasar latihan
+- etika gym
+- checklist persiapan
+- glosarium istilah gym
+
+### 4. Tracker
 
 Bisa catat per session:
 
@@ -77,7 +90,7 @@ Bisa catat per session:
 - pain per set
 - catatan sesi
 
-### 4. Progress
+### 5. Progress
 
 Menampilkan:
 
@@ -86,7 +99,7 @@ Menampilkan:
 - summary exercise terakhir
 - catatan pain dan energy
 
-### 5. Setting & Backup
+### 6. Setting & Backup
 
 Karena data hanya localStorage, app menyediakan:
 
@@ -94,6 +107,19 @@ Karena data hanya localStorage, app menyediakan:
 - import JSON
 - reset log
 - setting berat badan / jam gym / default treadmill
+
+---
+
+## Struktur Data Penting
+
+Kalau mau upgrade app nanti, file yang paling sering diedit:
+
+```txt
+src/data/program.ts    # jadwal + workout + exercise
+src/data/syllabus.ts   # materi silabus pemula
+src/App.tsx            # layout dan halaman app
+src/styles.css         # style global dan helper mobile
+```
 
 ---
 

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
   Activity,
+  BookOpen,
   CalendarDays,
   CheckCircle2,
   ChevronDown,
@@ -11,6 +12,7 @@ import {
   HeartPulse,
   Home,
   Info,
+  Search,
   RotateCcw,
   Save,
   Settings,
@@ -18,18 +20,21 @@ import {
   Sparkles,
   Trash2,
   Upload,
+  X,
   Watch
 } from 'lucide-react';
-import { phases, rules, schedule, workouts } from './data/program';
+import { phases, rules, schedule } from './data/program';
+import { syllabusSections } from './data/syllabus';
 import { exportPayload, importPayload, loadLogs, loadSettings, saveLogs, saveSettings } from './lib/storage';
 import { getExercise, getTodaySchedule, getWorkout, getWorkoutExercises } from './lib/schedule';
 import type { Exercise, ExerciseLog, SessionLog, SetLog, UserSettings, WorkoutId } from './types';
 
-type Page = 'today' | 'program' | 'tracker' | 'logs' | 'settings';
+type Page = 'today' | 'program' | 'syllabus' | 'tracker' | 'logs' | 'settings';
 
 const pageItems: Array<{ id: Page; label: string; icon: typeof Home }> = [
   { id: 'today', label: 'Hari Ini', icon: Home },
   { id: 'program', label: 'Program', icon: Dumbbell },
+  { id: 'syllabus', label: 'Silabus', icon: BookOpen },
   { id: 'tracker', label: 'Tracker', icon: ClipboardList },
   { id: 'logs', label: 'Progress', icon: Activity },
   { id: 'settings', label: 'Setting', icon: Settings }
@@ -82,7 +87,7 @@ function Header() {
 function BottomNav({ page, setPage }: { page: Page; setPage: (page: Page) => void }) {
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-white/10 bg-slate-950/95 px-2 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] pt-2 backdrop-blur-xl md:hidden">
-      <div className="grid grid-cols-5 gap-1">
+      <div className="grid grid-cols-6 gap-1">
         {pageItems.map((item) => {
           const Icon = item.icon;
           const active = item.id === page;
@@ -91,7 +96,7 @@ function BottomNav({ page, setPage }: { page: Page; setPage: (page: Page) => voi
               key={item.id}
               onClick={() => setPage(item.id)}
               className={cx(
-                'flex min-w-0 flex-col items-center gap-1 rounded-2xl px-1.5 py-2 text-[10px] font-bold transition sm:px-2 sm:text-[11px]',
+                'flex min-w-0 flex-col items-center gap-1 rounded-2xl px-1 py-2 text-[9px] font-bold transition sm:px-2 sm:text-[11px]',
                 active ? 'bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/20' : 'text-slate-400 hover:bg-white/5 hover:text-white'
               )}
             >
@@ -378,6 +383,136 @@ function ProgramPage() {
             </div>
           ))}
         </div>
+      </div>
+    </div>
+  );
+}
+
+
+function SyllabusPage() {
+  const [query, setQuery] = useState('');
+  const [openSection, setOpenSection] = useState<string | null>('read-program');
+  const [openTopic, setOpenTopic] = useState<string | null>(null);
+
+  const filteredSections = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return syllabusSections;
+
+    return syllabusSections.map((section) => {
+      const sectionMatch = `${section.title} ${section.icon}`.toLowerCase().includes(q);
+      const topics = section.topics?.filter((topic) => `${topic.title} ${topic.body}`.toLowerCase().includes(q));
+      const glossary = section.glossary?.filter((item) => `${item.term} ${item.description}`.toLowerCase().includes(q));
+
+      if (sectionMatch) return section;
+      if (topics?.length) return { ...section, topics };
+      if (glossary?.length) return { ...section, glossary };
+      return null;
+    }).filter(Boolean) as typeof syllabusSections;
+  }, [query]);
+
+  const hasQuery = query.trim().length > 0;
+
+  return (
+    <div className="min-w-0 space-y-5 sm:space-y-6">
+      <SectionTitle icon={<BookOpen />} title="Silabus Pemula" subtitle="Bagian teori biar lu nggak cuma tahu gerakan, tapi juga paham kenapa dan gimana cara pakainya." />
+
+      <div className="min-w-0 rounded-3xl border border-cyan-400/20 bg-cyan-400/10 p-4 sm:p-5">
+        <h3 className="font-black text-white">Mode beginner friendly</h3>
+        <p className="mt-2 text-sm leading-relaxed text-cyan-100/85">
+          Isi silabus ini buat dibaca pelan-pelan: arti set/reps, cara pilih beban, etika gym, cara atur mesin, sampai glosarium istilah. Ini bukan wajib dibaca sekali duduk. Buka pas butuh aja, kayak Stack Overflow tapi versi otot.
+        </p>
+      </div>
+
+      <div className="relative">
+        <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
+        <input
+          className="input pl-11 pr-11"
+          value={query}
+          onChange={(event) => {
+            setQuery(event.target.value);
+            setOpenSection(null);
+            setOpenTopic(null);
+          }}
+          placeholder="Cari: set, beban, lat pulldown, etika, RPE..."
+        />
+        {query ? (
+          <button
+            onClick={() => setQuery('')}
+            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/10 p-1.5 text-slate-300 hover:bg-white/15"
+            aria-label="Clear search"
+          >
+            <X size={16} />
+          </button>
+        ) : null}
+      </div>
+
+      {hasQuery ? (
+        <p className="text-sm font-semibold text-slate-400">
+          {filteredSections.length ? `${filteredSections.length} bagian ditemukan untuk “${query}”.` : `Nggak ada hasil untuk “${query}”.`}
+        </p>
+      ) : null}
+
+      <div className="space-y-3">
+        {filteredSections.map((section) => {
+          const isOpen = hasQuery || openSection === section.id;
+          const sectionId = section.id;
+
+          return (
+            <article key={section.id} className="min-w-0 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.035]">
+              <button
+                onClick={() => {
+                  if (hasQuery) return;
+                  setOpenSection(isOpen ? null : section.id);
+                  setOpenTopic(null);
+                }}
+                className="flex w-full min-w-0 items-center gap-3 p-4 text-left sm:p-5"
+              >
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-xl">{section.icon}</span>
+                <h3 className="min-w-0 flex-1 break-words text-sm font-black text-white sm:text-base">{section.title}</h3>
+                {!hasQuery ? <ChevronDown className={cx('shrink-0 text-slate-500 transition', isOpen && 'rotate-180')} size={18} /> : null}
+              </button>
+
+              {isOpen ? (
+                <div className="space-y-3 border-t border-white/10 p-3 sm:p-4">
+                  {section.topics?.map((topic, topicIndex) => {
+                    const topicKey = `${sectionId}-${topicIndex}`;
+                    const topicOpen = hasQuery || openTopic === topicKey;
+                    return (
+                      <div key={topic.title} className="overflow-hidden rounded-2xl border border-white/10 bg-slate-950/35">
+                        <button
+                          onClick={() => {
+                            if (hasQuery) return;
+                            setOpenTopic(topicOpen ? null : topicKey);
+                          }}
+                          className="flex w-full items-center gap-3 p-3 text-left sm:p-4"
+                        >
+                          <p className="min-w-0 flex-1 break-words text-sm font-bold text-slate-100">{topic.title}</p>
+                          {!hasQuery ? <ChevronDown className={cx('shrink-0 text-slate-500 transition', topicOpen && 'rotate-180')} size={16} /> : null}
+                        </button>
+                        {topicOpen ? (
+                          <div className="border-t border-white/10 p-3 pt-4 sm:p-4 sm:pt-5">
+                            <p className="whitespace-pre-line text-sm leading-relaxed text-slate-300">{topic.body}</p>
+                          </div>
+                        ) : null}
+                      </div>
+                    );
+                  })}
+
+                  {section.glossary?.length ? (
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      {section.glossary.map((item) => (
+                        <div key={item.term} className="rounded-2xl border border-white/10 bg-slate-950/35 p-4">
+                          <p className="font-black text-amber-300">{item.term}</p>
+                          <p className="mt-2 text-sm leading-relaxed text-slate-300">{item.description}</p>
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
+            </article>
+          );
+        })}
       </div>
     </div>
   );
@@ -704,6 +839,7 @@ export default function App() {
         <section className="min-w-0 overflow-x-hidden">
           {page === 'today' ? <TodayPage setPage={setPage} setTrackerWorkout={setTrackerWorkout} /> : null}
           {page === 'program' ? <ProgramPage /> : null}
+          {page === 'syllabus' ? <SyllabusPage /> : null}
           {page === 'tracker' ? <TrackerPage workoutId={trackerWorkout} setWorkoutId={setTrackerWorkout} logs={logs} setLogs={setLogs} /> : null}
           {page === 'logs' ? <LogsPage logs={logs} setLogs={setLogs} /> : null}
           {page === 'settings' ? <SettingsPage settings={settings} setSettings={setSettings} logs={logs} setLogs={setLogs} /> : null}
