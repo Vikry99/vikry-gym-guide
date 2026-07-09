@@ -2,25 +2,6 @@ import type { Exercise, ScheduleDay, Workout } from '../types';
 
 export const exercises: Exercise[] = [
   {
-    id: 'warmup-treadmill',
-    name: 'Warm Up Treadmill',
-    equipment: 'Treadmill',
-    target: 'Pemanasan sendi + naikkan suhu tubuh',
-    sets: 1,
-    reps: '8 menit',
-    tempo: 'Speed 4, incline 3–5',
-    rest: '-',
-    intensity: 'Ringan, jangan ngos-ngosan',
-    category: 'cardio',
-    priority: 'main',
-    instructions: [
-      'Mulai speed 3.5–4 selama 2 menit.',
-      'Naikkan incline ke 3–5 kalau lutut aman.',
-      'Tujuan warm up: badan siap angkat, bukan capek duluan.'
-    ],
-    cues: ['Napas masih bisa ngobrol', 'Langkah stabil', 'Lutut tidak nyeri']
-  },
-  {
     id: 'leg-press',
     name: 'Leg Press',
     equipment: 'Leg Press Machine',
@@ -184,25 +165,26 @@ export const exercises: Exercise[] = [
     cues: ['Lutut ikut arah jari kaki', 'Jangan kunci lutut', 'Prioritas smooth']
   },
   {
-    id: 'romanian-deadlift',
-    name: 'Romanian Deadlift',
-    equipment: 'Smith Machine / Fixed Barbell / Dumbbell',
-    target: 'Hamstring · Glute · Punggung bawah stabil',
+    id: 'leg-curl-machine',
+    name: 'Leg Curl Machine',
+    equipment: 'Leg Curl Machine',
+    target: 'Hamstring · Belakang paha',
     sets: 3,
-    reps: '10',
-    tempo: 'Turun 3 detik, naik 1 detik',
-    rest: '90 detik',
+    reps: '10–12',
+    tempo: 'Tekuk 1 detik, tahan 1 detik, balik 2–3 detik',
+    rest: '75–90 detik',
     intensity: 'RPE 6–7',
     category: 'lower',
     priority: 'main',
-    kneeNote: 'Bagus sebagai pengganti leg curl kalau alat leg curl tidak ada.',
+    kneeNote: 'Mulai ringan. Kalau belakang lutut/popliteal terasa nyeri tajam, stop dan turunkan beban.',
     instructions: [
-      'Berdiri tegak, beban di depan paha.',
-      'Tekuk lutut sedikit saja, lalu dorong pinggul ke belakang.',
-      'Turunkan beban sampai hamstring terasa ketarik nyaman.',
-      'Naik dengan mengencangkan glute, bukan narik pakai pinggang.'
+      'Atur posisi mesin sesuai tipe alat: seated/lying, bantalan dekat tumit atau belakang pergelangan kaki.',
+      'Tekuk lutut sampai hamstring terasa kerja, bukan pinggang yang kompensasi.',
+      'Tahan 1 detik di posisi kontraksi.',
+      'Balikkan beban perlahan, jangan dilepas bebas.'
     ],
-    cues: ['Punggung netral', 'Beban dekat kaki', 'Gerakan dari pinggul, bukan jongkok']
+    cues: ['Hamstring yang narik', 'Jangan hentak', 'Balik pelan'],
+    alternatives: ['Hip Thrust ringan', 'Dumbbell RDL sangat ringan kalau sudah pede']
   },
   {
     id: 'pec-deck',
@@ -225,27 +207,6 @@ export const exercises: Exercise[] = [
     cues: ['Jangan pakai momentum', 'Dada yang squeeze', 'Bahu tetap aman']
   },
   {
-    id: 'leg-extension',
-    name: 'Leg Extension Ringan',
-    equipment: 'Leg Extension Machine',
-    target: 'Quads',
-    sets: 2,
-    reps: '12–15',
-    tempo: 'Naik 1 detik, tahan 1 detik, turun 3 detik',
-    rest: '60–75 detik',
-    intensity: 'RPE 5–6',
-    category: 'lower',
-    priority: 'rehab',
-    kneeNote: 'Karena ada catatan patellar tendon, pakai super ringan. Kalau nyeri bawah tempurung >3/10, skip.',
-    instructions: [
-      'Duduk tegak dan atur bantalan di atas punggung kaki.',
-      'Luruskan lutut pelan sampai hampir lurus.',
-      'Tahan 1 detik di atas.',
-      'Turunkan 3 detik, jangan dilepas.'
-    ],
-    cues: ['Beban ringan', 'Pain check tiap set', 'Turun pelan banget']
-  },
-  {
     id: 'face-pull',
     name: 'Cable Face Pull',
     equipment: 'Adjustable Cable Column',
@@ -264,25 +225,6 @@ export const exercises: Exercise[] = [
       'Balik perlahan.'
     ],
     cues: ['Bahu bawah', 'Jangan condong berlebihan', 'Ringan saja']
-  },
-  {
-    id: 'preacher-curl',
-    name: 'Preacher Curl',
-    equipment: 'Preacher Curl Bench / Dumbbell',
-    target: 'Biceps',
-    sets: 2,
-    reps: '12',
-    tempo: 'Naik 1 detik, turun 3 detik',
-    rest: '60 detik',
-    intensity: 'RPE 7',
-    category: 'upper',
-    priority: 'support',
-    instructions: [
-      'Lengan atas nempel pada bantalan.',
-      'Curl beban ke atas tanpa mengangkat siku.',
-      'Turunkan perlahan sampai siku hampir lurus.'
-    ],
-    cues: ['Jangan ayun', 'Turun pelan', 'Siku diam']
   },
   {
     id: 'smith-calf-raise',
@@ -307,29 +249,110 @@ export const exercises: Exercise[] = [
     alternatives: ['Bodyweight Standing Calf Raise', 'Leg Press Calf Raise ringan']
   },
   {
-    id: 'triceps-pushdown',
-    name: 'Triceps Pushdown',
-    equipment: 'Adjustable Cable Column',
-    target: 'Triceps',
+    id: 'dumbbell-hammer-curl',
+    name: 'Dumbbell Hammer Curl',
+    equipment: 'Dumbbell Set',
+    target: 'Biceps · Brachialis · Forearm',
     sets: 2,
-    reps: '12',
-    tempo: 'Dorong 1 detik, balik 2 detik',
+    reps: '10–12',
+    tempo: 'Naik 1 detik, turun 2–3 detik',
     rest: '60 detik',
+    intensity: 'RPE 6–7',
+    category: 'upper',
+    priority: 'support',
+    instructions: [
+      'Pegang dumbbell dengan telapak menghadap ke dalam seperti pegang palu.',
+      'Siku nempel di sisi badan, jangan maju mundur.',
+      'Curl dumbbell sampai dekat bahu tanpa mengayun badan.',
+      'Turunkan perlahan sampai lengan hampir lurus.'
+    ],
+    cues: ['Siku diam', 'Badan jangan ayun', 'Turun pelan'],
+    alternatives: ['Alternating Dumbbell Curl', 'Cable Curl ringan']
+  },
+  {
+    id: 'concentration-curl',
+    name: 'Concentration Curl',
+    equipment: 'Dumbbell + bench/kursi',
+    target: 'Biceps isolation',
+    sets: 2,
+    reps: '10–12 / sisi',
+    tempo: 'Naik 1 detik, squeeze 1 detik, turun 2–3 detik',
+    rest: '45–60 detik',
     intensity: 'RPE 7',
     category: 'upper',
     priority: 'support',
     instructions: [
-      'Cable di posisi atas, pakai handle/rope/bar yang tersedia.',
-      'Siku rapat di samping badan.',
-      'Dorong handle ke bawah sampai lengan lurus.',
-      'Balik perlahan sampai siku 90 derajat.'
+      'Duduk di bench, buka kaki secukupnya.',
+      'Siku lengan kerja menempel di paha bagian dalam.',
+      'Curl dumbbell ke atas sambil siku tetap nempel.',
+      'Turunkan perlahan. Ganti sisi setelah reps selesai.'
     ],
-    cues: ['Siku jangan maju mundur', 'Badan stabil', 'Triceps yang kerja']
+    cues: ['Siku tetap menempel', 'Jangan ayun', 'Squeeze di atas']
+  },
+  {
+    id: 'underhand-triceps-pushdown',
+    name: 'Triceps Pushdown Underhand Grip',
+    equipment: 'Adjustable Cable Column + straight bar/handle',
+    target: 'Triceps · Fokus kontrol siku',
+    sets: 2,
+    reps: '10–12',
+    tempo: 'Dorong 1 detik, balik 2 detik',
+    rest: '60 detik',
+    intensity: 'RPE 6–7',
+    category: 'upper',
+    priority: 'support',
+    instructions: [
+      'Cable di posisi atas, pegang bar/handle dengan telapak menghadap ke atas.',
+      'Siku rapat di samping badan dan tetap diam.',
+      'Dorong handle ke bawah sampai lengan lurus tanpa mengunci siku keras.',
+      'Balik perlahan sampai siku sekitar 90 derajat.'
+    ],
+    cues: ['Siku nempel', 'Pergelangan netral', 'Jangan pakai bahu']
+  },
+  {
+    id: 'lateral-head-triceps-pushdown',
+    name: 'Triceps Pushdown Lateral Head Focus',
+    equipment: 'Adjustable Cable Column + rope/bar',
+    target: 'Triceps lateral head · Lengan belakang samping',
+    sets: 2,
+    reps: '12–15',
+    tempo: 'Dorong 1 detik, tahan 1 detik, balik 2 detik',
+    rest: '60 detik',
+    intensity: 'RPE 6–7',
+    category: 'upper',
+    priority: 'support',
+    instructions: [
+      'Cable di posisi atas, pakai rope atau straight bar.',
+      'Condong sedikit ke depan, dada tetap terbuka.',
+      'Dorong handle ke bawah dan sedikit keluar sampai triceps terasa kencang.',
+      'Balik perlahan tanpa membiarkan siku maju.'
+    ],
+    cues: ['Siku tetap menempel', 'Lockout halus', 'Triceps yang squeeze']
+  },
+  {
+    id: 'dumbbell-triceps-kickback',
+    name: 'Dumbbell Triceps Kickback',
+    equipment: 'Dumbbell + bench/kursi opsional',
+    target: 'Triceps · Lengan belakang',
+    sets: 2,
+    reps: '12 / sisi',
+    tempo: 'Dorong 1 detik, tahan 1 detik, balik 2 detik',
+    rest: '45–60 detik',
+    intensity: 'RPE 6–7',
+    category: 'upper',
+    priority: 'support',
+    instructions: [
+      'Badan hinge sedikit ke depan dengan punggung tetap netral.',
+      'Siku diangkat sejajar badan dan tetap diam.',
+      'Luruskan lengan ke belakang sampai triceps terasa squeeze.',
+      'Balik pelan ke posisi awal tanpa menjatuhkan dumbbell.'
+    ],
+    cues: ['Siku tinggi dan diam', 'Beban ringan', 'Jangan ayun badan']
   },
   {
     id: 'standing-single-leg-balance',
     name: 'Single Leg Balance',
-    equipment: 'Dekat dinding / tiang mesin',
+    equipment: 'Rumah · dekat dinding',
     target: 'Balance · Propriosepsi · Stabilitas lutut',
     sets: 2,
     reps: '30 detik / sisi',
@@ -338,9 +361,9 @@ export const exercises: Exercise[] = [
     intensity: 'Ringan-sedang',
     category: 'rehab',
     priority: 'rehab',
-    kneeNote: 'Ini sesuai arahan fisio. Keliatan simpel tapi efeknya ngena.',
+    kneeNote: 'Ini latihan rumah dari fisio. Tidak dimasukkan ke sesi gym A/B/C.',
     instructions: [
-      'Berdiri dekat dinding/tiang untuk pegangan darurat.',
+      'Berdiri dekat dinding untuk pegangan darurat.',
       'Angkat satu kaki sedikit dari lantai.',
       'Tahan 30 detik tanpa pinggul jatuh ke samping.',
       'Ganti sisi.'
@@ -436,13 +459,12 @@ export const workouts: Workout[] = [
   {
     id: 'A',
     title: 'Full Body A',
-    subtitle: 'Fondasi aman: kaki, dada, punggung, glute, core',
+    subtitle: 'Fondasi aman: kaki, dada, punggung, glute, core + lengan ringan',
     goal: 'Bangun teknik dasar + strength tanpa bikin lutut tantrum.',
     duration: '60–75 menit',
     vibe: 'Main character but responsible.',
     color: 'from-violet-500 to-fuchsia-500',
     exercises: [
-      { exerciseId: 'warmup-treadmill' },
       { exerciseId: 'leg-press' },
       { exerciseId: 'smith-calf-raise' },
       { exerciseId: 'chest-press' },
@@ -450,6 +472,8 @@ export const workouts: Workout[] = [
       { exerciseId: 'hip-thrust' },
       { exerciseId: 'seated-row' },
       { exerciseId: 'lateral-raise-machine' },
+      { exerciseId: 'dumbbell-hammer-curl' },
+      { exerciseId: 'underhand-triceps-pushdown' },
       { exerciseId: 'pallof-press' },
       { exerciseId: 'cooldown-treadmill' }
     ]
@@ -457,23 +481,21 @@ export const workouts: Workout[] = [
   {
     id: 'B',
     title: 'Full Body B',
-    subtitle: 'Posterior chain + upper body + rehab lutut',
-    goal: 'Kuatkan hamstring/glute, tetap aman untuk patellar tendon.',
+    subtitle: 'Hamstring machine + upper body + arm isolation',
+    goal: 'Lebih ramah pemula: RDL dicoret, hamstring pakai leg curl.',
     duration: '60–75 menit',
     vibe: 'Pelan tapi naik level.',
     color: 'from-rose-500 to-orange-400',
     exercises: [
-      { exerciseId: 'warmup-treadmill' },
       { exerciseId: 'hack-squat' },
-      { exerciseId: 'romanian-deadlift' },
+      { exerciseId: 'leg-curl-machine' },
       { exerciseId: 'pec-deck' },
       { exerciseId: 'seated-row' },
-      { exerciseId: 'leg-extension' },
       { exerciseId: 'face-pull' },
-      { exerciseId: 'preacher-curl' },
+      { exerciseId: 'concentration-curl' },
+      { exerciseId: 'dumbbell-triceps-kickback' },
       { exerciseId: 'seated-adductor-squeeze' },
       { exerciseId: 'smith-calf-raise' },
-      { exerciseId: 'standing-single-leg-balance' },
       { exerciseId: 'cooldown-treadmill' }
     ]
   },
@@ -481,21 +503,20 @@ export const workouts: Workout[] = [
     id: 'C',
     title: 'Full Body C Optional',
     subtitle: 'Hari Minggu kalau sempat. Kalau skip, aman.',
-    goal: 'Tambah volume tanpa ngegas kebablasan.',
-    duration: '45–60 menit',
+    goal: 'Tambah volume + arm pump tanpa ngegas kebablasan.',
+    duration: '50–65 menit',
     vibe: 'Bonus episode, bukan kewajiban negara.',
     color: 'from-emerald-500 to-teal-400',
     exercises: [
-      { exerciseId: 'warmup-treadmill' },
       { exerciseId: 'hip-thrust' },
       { exerciseId: 'lat-pulldown' },
       { exerciseId: 'chest-press' },
       { exerciseId: 'leg-press', sets: 2, reps: '12 ringan' },
-      { exerciseId: 'romanian-deadlift', sets: 2, reps: '12 ringan' },
-      { exerciseId: 'preacher-curl' },
-      { exerciseId: 'triceps-pushdown' },
+      { exerciseId: 'leg-curl-machine', sets: 2, reps: '12 ringan' },
+      { exerciseId: 'lateral-raise-machine' },
+      { exerciseId: 'dumbbell-hammer-curl' },
+      { exerciseId: 'lateral-head-triceps-pushdown' },
       { exerciseId: 'smith-calf-raise' },
-      { exerciseId: 'standing-side-leg-raise' },
       { exerciseId: 'cooldown-treadmill' }
     ]
   },
@@ -508,15 +529,14 @@ export const workouts: Workout[] = [
     vibe: 'Pukul sans, recovery tetap jalan.',
     color: 'from-amber-400 to-yellow-500',
     exercises: [
-      { exerciseId: 'standing-single-leg-balance' },
       { exerciseId: 'wall-sit' },
       { exerciseId: 'seated-adductor-squeeze' }
     ]
   },
   {
     id: 'REHAB',
-    title: 'Mini Rehab No-Mat',
-    subtitle: 'Bisa di gym/rumah tanpa matras',
+    title: 'Mini Rehab Rumah / No-Mat',
+    subtitle: 'Latihan fisio ringan, bukan bagian utama sesi gym A/B/C',
     goal: 'Bayar pajak lutut biar boxing + gym tetap aman.',
     duration: '10–20 menit',
     vibe: 'Nggak keren, tapi lutut bilang makasih.',
@@ -535,7 +555,7 @@ export const schedule: ScheduleDay[] = [
   { day: 2, label: 'Selasa', workoutId: 'REHAB', description: 'Istirahat aktif. Mini rehab 10–15 menit kalau badan enak.' },
   { day: 3, label: 'Rabu', workoutId: 'BOXING', description: 'Boxing intensitas sedang. Setelahnya cukup mini rehab ringan.' },
   { day: 4, label: 'Kamis', workoutId: 'REST', description: 'Recovery. Jangan gym berat setelah boxing.' },
-  { day: 5, label: 'Jumat', workoutId: 'B', description: 'Full Body B. Fokus posterior chain dan upper body.' },
+  { day: 5, label: 'Jumat', workoutId: 'B', description: 'Full Body B. Fokus hamstring machine, upper body, dan arm isolation.' },
   { day: 6, label: 'Sabtu', workoutId: 'REST', description: 'Rest / stretching santai / jalan ringan.' },
   { day: 0, label: 'Minggu', workoutId: 'C', description: 'Full Body C optional. Kalau ada halangan, libur total aman.' }
 ];
@@ -562,10 +582,13 @@ export const phases = [
 ];
 
 export const rules = [
+  'Warm up treadmill dicoret dari program. Tetap lakukan pemanasan biasa/dynamic warm-up 5–8 menit sebelum set pertama.',
   'Kalau nyeri lutut tajam atau lebih dari 3/10: stop gerakan itu, catat di log, ganti alternatif.',
+  'RDL dicoret dulu karena kurang beginner friendly. Hamstring sekarang pakai Leg Curl Machine.',
+  'Leg Extension dicoret dulu. Untuk lutut/patella, kita jaga stimulus dari leg press, hack squat ringan, wall sit, dan kontrol beban.',
+  'Single Leg Balance hanya di Mini Rehab rumah, bukan di sesi gym A/B/C.',
+  'Standing Side Leg Raise juga hanya untuk Mini Rehab rumah. Full Body C tetap murni sesi gym.',
+  'Arm direct sekarang ada 2–4 set per sesi: hammer/concentration curl untuk biceps, pushdown/kickback untuk triceps. Jangan semua variasi dihajar sekaligus.',
   'Kalau hari Minggu tidak sempat, skip Full Body C. Program tetap valid dengan 2x gym + boxing.',
-  'Treadmill setelah leg day: turunkan incline ke 3–6. Jangan keras kepala demi angka di layar.',
-  'No ankle strap berarti cable hip adduction/abduction dicoret. Pakai seated adductor squeeze + standing side leg raise.',
-  'No matras berarti dead bug/side plank dipindah ke rumah pakai handuk/mat murah.',
-  'Betis dan biceps cukup 2 set sebagai accessory. Jangan nambah semua hal sampai workout jadi sinetron 90 menit.'
+  'Treadmill setelah leg day: turunkan incline ke 3–6. Jangan keras kepala demi angka di layar.'
 ];

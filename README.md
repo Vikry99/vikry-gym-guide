@@ -125,55 +125,55 @@ src/styles.css         # style global dan helper mobile
 
 ## Program Latihan
 
-Program ini disesuaikan dengan kondisi alat:
+Program ini sudah disesuaikan dari feedback latihan real di gym:
 
-- kemungkinan tidak ada **ankle strap** untuk cable
-- tidak ada area **matras** di gym
-- leg curl belum confirmed
-- boxing hari Rabu intensitas sedang
-- ada catatan fisio terkait kaki O, patellar tendon, hamstring, popliteal, tibialis anterior, glute, adductor, core, balance, wall squat, dan stretching ITB
+- **Warm Up Treadmill dicoret** dari list workout. Tetap lakukan pemanasan biasa/dynamic warm-up 5–8 menit sebelum set pertama.
+- **Romanian Deadlift dicoret dulu** karena kurang beginner friendly. Hamstring diganti **Leg Curl Machine**.
+- **Leg Extension dicoret dulu** karena sudah ada Leg Curl dan fokus lutut dibuat lebih aman lewat leg press/hack squat/wall sit.
+- **Preacher Curl diganti dumbbell curl variation** karena bench/machine jarang dipakai.
+- **Single Leg Balance tidak masuk sesi gym A/B/C**. Itu dipindahkan ke Mini Rehab rumah sesuai arahan fisio.
+- Direct arm training ditambah: **Hammer Curl, Concentration Curl, Underhand Triceps Pushdown, Lateral Head Triceps Pushdown, Dumbbell Triceps Kickback**.
 
 > Penting: ini bukan pengganti arahan dokter/fisioterapis. Kalau nyeri tajam, makin buruk, atau pain > 3/10, stop gerakan dan evaluasi.
 
 ---
 
-## Full Body A — Fondasi Aman
+## Full Body A — Fondasi Aman + Lengan Ringan
 
-Target: kaki aman, dada, punggung, glute, core.
+Target: kaki aman, dada, punggung, glute, core, plus direct arm ringan.
 
 | Urutan | Latihan | Alat | Set x Reps | Catatan |
 |---|---|---|---|---|
-| 1 | Warm Up Treadmill | Treadmill | 8 menit | speed 4, incline 3–5 |
-| 2 | Leg Press | Leg Press Machine | 3 x 10–12 | jangan terlalu dalam, jangan lock lutut |
-| 3 | Smith Machine Standing Calf Raise | Smith Machine | 2 x 12–15 | betis, lutut soft, jangan mantul |
-| 4 | Chest Press | Chest Press Machine | 3 x 10–12 | punggung nempel sandaran |
-| 5 | Lat Pulldown | Lat Pulldown Machine | 3 x 10–12 | tarik ke dada atas, bukan belakang kepala |
-| 6 | Hip Thrust | Hip Thrust Machine | 3 x 10–12 | fokus glute |
-| 7 | Seated Row | Seated Row Machine | 3 x 10–12 | punggung tegak |
-| 8 | Lateral Raise | Lateral Raise Machine | 2 x 12–15 | ringan, kontrol |
-| 9 | Pallof Press | Adjustable Cable Column | 2 x 10–12/sisi | core anti-rotasi |
-| 10 | Cooldown Treadmill | Treadmill | 10–15 menit | incline 4–8 sesuai lutut |
+| 1 | Leg Press | Leg Press Machine | 3 x 10–12 | jangan terlalu dalam, jangan lock lutut |
+| 2 | Smith Machine Standing Calf Raise | Smith Machine | 2 x 12–15 | betis, lutut soft, jangan mantul |
+| 3 | Chest Press | Chest Press Machine | 3 x 10–12 | punggung nempel sandaran |
+| 4 | Lat Pulldown | Lat Pulldown Machine | 3 x 10–12 | tarik ke dada atas, bukan belakang kepala |
+| 5 | Hip Thrust | Hip Thrust Machine | 3 x 10–12 | fokus glute |
+| 6 | Seated Row | Seated Row Machine | 3 x 10–12 | punggung tegak |
+| 7 | Lateral Raise | Lateral Raise Machine | 2 x 12–15 | ringan, kontrol |
+| 8 | Dumbbell Hammer Curl | Dumbbell | 2 x 10–12 | biceps/brachialis |
+| 9 | Triceps Pushdown Underhand Grip | Cable | 2 x 10–12 | siku rapat, kontrol |
+| 10 | Pallof Press | Adjustable Cable Column | 2 x 10–12/sisi | core anti-rotasi |
+| 11 | Cooldown Treadmill | Treadmill | 10–15 menit | optional, incline sesuai lutut |
 
 ---
 
-## Full Body B — Posterior Chain + Upper Body
+## Full Body B — Hamstring Machine + Upper Body + Arm Isolation
 
-Target: hamstring, glute, punggung, dada, lutut stabil.
+Target: hamstring lebih beginner friendly, punggung, dada, postur, biceps, triceps, betis.
 
 | Urutan | Latihan | Alat | Set x Reps | Catatan |
 |---|---|---|---|---|
-| 1 | Warm Up Treadmill | Treadmill | 8 menit | ringan |
-| 2 | Hack Squat Ringan | Hack Squat Machine | 3 x 8–10 | range nyaman, jangan dalam dulu |
-| 3 | Romanian Deadlift | Smith / Fixed Barbell / Dumbbell | 3 x 10 | pengganti leg curl |
-| 4 | Pec Deck | Pec Deck Machine | 3 x 10–12 | dada, kontrol |
-| 5 | Seated Row | Seated Row Machine | 3 x 10–12 | punggung tengah |
-| 6 | Leg Extension Ringan | Leg Extension Machine | 2 x 12–15 | super ringan, pain check |
-| 7 | Face Pull | Adjustable Cable Column | 2 x 12–15 | bahu belakang/postur |
-| 8 | Preacher Curl | Preacher Bench / Dumbbell | 2 x 12 | biceps direct, setelah punggung |
-| 9 | Seated Adductor Squeeze | Bench/kursi + handuk/botol | 2 x 12–15 | adductor, pengganti ankle strap |
-| 10 | Smith Machine Standing Calf Raise | Smith Machine | 2 x 12–15 | betis ringan-sedang |
-| 11 | Single Leg Balance | Dekat dinding/tiang | 2 x 30 detik/sisi | rehab/propriosepsi |
-| 12 | Cooldown Treadmill | Treadmill | 10–15 menit | turunkan incline kalau kaki berat |
+| 1 | Hack Squat Ringan | Hack Squat Machine | 3 x 8–10 | range nyaman, jangan dalam dulu |
+| 2 | Leg Curl Machine | Leg Curl Machine | 3 x 10–12 | pengganti RDL, fokus hamstring |
+| 3 | Pec Deck | Pec Deck Machine | 3 x 10–12 | dada, kontrol |
+| 4 | Seated Row | Seated Row Machine | 3 x 10–12 | punggung tengah |
+| 5 | Cable Face Pull | Cable | 2 x 12–15 | bahu belakang/postur |
+| 6 | Concentration Curl | Dumbbell + bench/kursi | 2 x 10–12/sisi | biceps isolation |
+| 7 | Dumbbell Triceps Kickback | Dumbbell | 2 x 12/sisi | triceps, beban ringan |
+| 8 | Seated Adductor Squeeze | Bench/kursi + handuk/botol | 2 x 12–15 | adductor, pengganti ankle strap |
+| 9 | Smith Machine Standing Calf Raise | Smith Machine | 2 x 12–15 | betis ringan-sedang |
+| 10 | Cooldown Treadmill | Treadmill | 10–15 menit | optional |
 
 ---
 
@@ -183,29 +183,28 @@ Ini bonus. Kalau Minggu ada acara, skip aman. Program tetap valid dengan 2x gym 
 
 | Urutan | Latihan | Alat | Set x Reps | Catatan |
 |---|---|---|---|---|
-| 1 | Warm Up Treadmill | Treadmill | 8 menit | ringan |
-| 2 | Hip Thrust | Hip Thrust Machine | 3 x 10–12 | glute |
-| 3 | Lat Pulldown | Lat Pulldown Machine | 3 x 10–12 | punggung |
-| 4 | Chest Press | Chest Press Machine | 3 x 10–12 | dada |
-| 5 | Leg Press Ringan | Leg Press Machine | 2 x 12 | jangan berat |
-| 6 | Romanian Deadlift Ringan | Dumbbell/Barbell | 2 x 12 | hamstring |
-| 7 | Preacher Curl | Preacher Bench | 2 x 12 | biceps |
-| 8 | Triceps Pushdown | Cable | 2 x 12 | triceps |
+| 1 | Hip Thrust | Hip Thrust Machine | 3 x 10–12 | glute |
+| 2 | Lat Pulldown | Lat Pulldown Machine | 3 x 10–12 | punggung |
+| 3 | Chest Press | Chest Press Machine | 3 x 10–12 | dada |
+| 4 | Leg Press Ringan | Leg Press Machine | 2 x 12 | jangan berat |
+| 5 | Leg Curl Ringan | Leg Curl Machine | 2 x 12 | hamstring ringan |
+| 6 | Lateral Raise | Lateral Raise Machine | 2 x 12–15 | bahu samping |
+| 7 | Dumbbell Hammer Curl | Dumbbell | 2 x 10–12 | biceps/brachialis |
+| 8 | Triceps Pushdown Lateral Head Focus | Cable | 2 x 12–15 | triceps samping |
 | 9 | Smith Machine Standing Calf Raise | Smith Machine | 2 x 12–15 | betis |
-| 10 | Standing Side Leg Raise | Dinding/tiang | 2 x 12–15/sisi | glute medius |
-| 11 | Cooldown Treadmill | Treadmill | 10 menit | ringan |
+| 10 | Cooldown Treadmill | Treadmill | 10 menit | optional |
 
 ---
 
-## Mini Rehab No-Mat
+## Mini Rehab Rumah / No-Mat
 
-Karena tidak ada area matras, rehab gym dibuat versi berdiri/duduk.
+Single Leg Balance dan Standing Side Leg Raise dipindahkan ke sini karena ini latihan fisio rumah, bukan bagian utama sesi gym A/B/C.
 
 | Latihan | Alat | Set x Reps |
 |---|---|---|
-| Single Leg Balance | dekat dinding/tiang | 2 x 30 detik/sisi |
+| Single Leg Balance | dekat dinding | 2 x 30 detik/sisi |
 | Wall Sit / Wall Squat | dinding | 2 x 20–40 detik |
-| Seated Adductor Squeeze | bench/kursi + handuk/botol | 2 x 12–15 |
+| Seated Adductor Squeeze | kursi + handuk/botol | 2 x 12–15 |
 | Standing Side Leg Raise | dinding/tiang | 2 x 12–15/sisi |
 
 ### Rehab tambahan di rumah
@@ -219,260 +218,19 @@ Kalau punya matras atau handuk tebal di rumah, tambahkan:
 
 ---
 
-## Aturan Progression
 
-### Bulan 1 — Adaptasi
+## Update Program v1.5
 
-Fokus:
+- Warm Up Treadmill dicoret dari workout list.
+- Romanian Deadlift diganti Leg Curl Machine.
+- Leg Extension dicoret dulu.
+- Preacher Curl diganti dumbbell-based biceps variations.
+- Single Leg Balance dipindah ke Mini Rehab rumah, tidak masuk gym A/B/C.
+- Direct arm training ditambah dan dirotasi: Hammer Curl, Concentration Curl, Underhand Triceps Pushdown, Lateral Head Triceps Pushdown, Dumbbell Triceps Kickback.
 
-- hafal alat
-- form aman
-- cari beban awal
-- RPE 6–7
-- jangan sampai failure
 
-### Bulan 2 — Build
+## Update Program v1.6
 
-Fokus:
-
-- naikkan reps atau beban pelan-pelan
-- kalau 2 sesi berturut-turut berhasil di reps atas, naik beban kecil
-
-Contoh:
-
-| Minggu | Leg Press |
-|---|---|
-| 1 | 50 kg x 10 |
-| 2 | 50 kg x 12 |
-| 3 | 55 kg x 10 |
-| 4 | 55 kg x 12 |
-
-### Bulan 3–4 — Konsolidasi
-
-Fokus:
-
-- set terakhir boleh RPE 7–8
-- volume stabil
-- foto progress tiap 4 minggu
-- evaluasi nyeri lutut
-- setelah 3–4 bulan baru pertimbangkan upper-lower split
-
----
-
-## Aturan Lutut
-
-Gunakan pain scale:
-
-| Pain | Action |
-|---|---|
-| 0–2/10 | aman lanjut |
-| 3/10 | lanjut hati-hati, turunkan beban/range |
-| 4+/10 | stop gerakan itu |
-| nyeri tajam | stop langsung |
-| nyeri makin parah setelah sesi | catat dan evaluasi |
-
----
-
-## Treadmill Rule
-
-Default:
-
-```txt
-Speed 4 · incline 4–8 · 10–15 menit
-```
-
-Aturan:
-
-- setelah upper body: incline 6–8 boleh
-- setelah leg press/hack squat berat: incline 3–6 saja
-- kalau lutut sensitif: jalan flat dulu
-- setelah boxing berat: cardio tambahan tidak wajib
-
-
----
-
-## Update Program v1.1
-
-Perubahan terbaru:
-
-- tambah **Smith Machine Standing Calf Raise** untuk betis
-- tambah **Preacher Curl** ke Full Body B supaya biceps dapat direct work
-- tambah **Seated Adductor Squeeze** ke Full Body B sebagai pengganti cable hip adduction
-- update layout mobile supaya halaman Home/Program tidak melebar dan tidak perlu zoom out
-
-Prinsipnya: betis dan biceps cukup **2 set accessory** dulu. Jangan nambah volume kebanyakan karena program masih full body + boxing.
-
----
-
-## Struktur Project
-
-```txt
-vikry-gym-guide/
-├── README.md
-├── package.json
-├── index.html
-├── vite.config.ts
-├── tsconfig.json
-├── tsconfig.app.json
-└── src/
-    ├── App.tsx
-    ├── main.tsx
-    ├── styles.css
-    ├── vite-env.d.ts
-    ├── types.ts
-    ├── data/
-    │   └── program.ts
-    └── lib/
-        ├── schedule.ts
-        └── storage.ts
-```
-
----
-
-## Cara Jalanin Local
-
-### 1. Install Node.js
-
-Pakai Node.js versi LTS.
-
-### 2. Install dependencies
-
-```bash
-npm install
-```
-
-### 3. Run dev server
-
-```bash
-npm run dev
-```
-
-Buka URL yang muncul, biasanya:
-
-```txt
-http://localhost:5173
-```
-
-### 4. Build production
-
-```bash
-npm run build
-```
-
-### 5. Preview build
-
-```bash
-npm run preview
-```
-
----
-
-## Deploy ke Vercel
-
-### Opsi A — lewat GitHub
-
-1. Buat repo baru di GitHub.
-2. Push folder ini.
-3. Buka Vercel.
-4. Import repo.
-5. Framework akan terdeteksi sebagai Vite.
-6. Build command:
-
-```bash
-npm run build
-```
-
-7. Output directory:
-
-```bash
-dist
-```
-
-8. Deploy.
-
-### Opsi B — Vercel CLI
-
-```bash
-npm install -g vercel
-vercel
-```
-
-Untuk production:
-
-```bash
-vercel --prod
-```
-
----
-
-## Cara Upgrade Program Nanti
-
-Edit file:
-
-```txt
-src/data/program.ts
-```
-
-### Tambah latihan baru
-
-Tambahkan object baru di array `exercises`:
-
-```ts
-{
-  id: 'nama-latihan-baru',
-  name: 'Nama Latihan Baru',
-  equipment: 'Nama Alat',
-  target: 'Target otot',
-  sets: 3,
-  reps: '10–12',
-  tempo: 'Turun 2 detik, naik 1 detik',
-  rest: '75 detik',
-  intensity: 'RPE 6–7',
-  category: 'upper',
-  priority: 'main',
-  instructions: ['Step 1', 'Step 2'],
-  cues: ['Cue 1', 'Cue 2']
-}
-```
-
-### Masukkan ke workout
-
-Cari `workouts`, lalu tambahkan:
-
-```ts
-{ exerciseId: 'nama-latihan-baru' }
-```
-
----
-
-## Catatan Privacy
-
-Karena app ini personal:
-
-- data tersimpan di browser yang dipakai
-- kalau browser cache/localStorage dihapus, history hilang
-- pakai fitur Export JSON untuk backup
-- jangan simpan ID rekam medis atau data sensitif di repo publik
-
----
-
-## Disclaimer
-
-Program ini disusun sebagai guide latihan personal dan bukan pengganti konsultasi medis. Kalau ada nyeri tajam, bengkak, gejala memburuk, atau instruksi dari fisioterapis/dokter yang berbeda, ikuti tenaga medis.
-
-## Update Program v1.3
-
-Update mobile navigation:
-
-- bottom navigation di mobile sekarang bisa digeser horizontal
-- label menu tidak kepotong/dempet lagi
-- padding bawah konten ditambah supaya card tidak ketutup nav
-- menu workout A/B/C tetap horizontal scroll seperti sebelumnya
-
-Catatan UX: bottom nav dibuat scrollable karena app personal punya 6 menu utama. Kalau nanti app makin besar, opsi yang lebih clean adalah 5 menu utama + menu "Lainnya" untuk Setting.
-
-## Update v1.4
-
-- Fix alignment picker tanggal/jam di halaman Setting.
-- Fix kolom search Silabus supaya icon tidak tabrakan dengan placeholder.
-- Tambah search di halaman Program untuk cari gerakan/alamat otot/alat, contoh: `calf`, `bicep`, `row`, `lutut`, `treadmill`.
+- Standing Side Leg Raise dicoret dari Full Body C.
+- Standing Side Leg Raise tetap ada di Mini Rehab Rumah / No-Mat.
+- Full Body C sekarang murni sesi gym optional: hip thrust, pull, push, kaki ringan, arm, betis, cooldown optional.
